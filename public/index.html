@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDWIN ROY | Systems Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="stealth-nav">
+        <div class="logo">EDWIN ROY <span class="emerald-dot"></span></div>
+        <div class="nav-links">
+            <a href="#about">Core</a>
+            <a href="#skills">Stack</a>
+            <a href="#projects">Builds</a>
+            <a href="#credentials">Verification</a>
+            <a href="#contact" class="emerald-btn-small">Initialize</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero" id="about">
+            <div class="hero-content">
+                <div class="status-badge">
+                    <div class="pulse-ring"></div>
+                    System Status: Optimal
+                </div>
+                <h1 class="hero-title">Engineering the <br><span class="emerald-text">Next Generation.</span></h1>
+                <p class="hero-subtitle">Edwin Roy develops highly kinetic, scalable web applications with a focus on zero-latency backend systems and striking UI/UX.</p>
+                <div class="btn-group">
+                    <a href="#contact" class="emerald-btn">Start Sequence</a>
+                    <a href="#projects" class="stealth-btn">View Grid</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <h2 class="section-title">Technology Stack<span class="emerald-text">.</span></h2>
+            <div class="grid-3">
+                <div class="stealth-card">
+                    <div class="card-icon">01</div>
+                    <h3>Kinetic Interfaces</h3>
+                    <p>Building high-performance, interactive frontends using modern CSS architectures and fluid motion design.</p>
+                </div>
+                <div class="stealth-card">
+                    <div class="card-icon">02</div>
+                    <h3>Server Architecture</h3>
+                    <p>Designing robust REST APIs with Express.js, handling complex routing and server-side authentication.</p>
+                </div>
+                <div class="stealth-card">
+                    <div class="card-icon">03</div>
+                    <h3>Database Logic</h3>
+                    <p>Structuring scalable NoSQL databases with MongoDB, optimizing queries for maximum data retrieval speed.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="credentials" class="section">
+            <h2 class="section-title">Verified Credentials<span class="emerald-text">.</span></h2>
+            <p class="section-subtitle">Hover to expand the security clearance files.</p>
+            
+            <div class="expanding-gallery">
+                <div class="gallery-item">
+                    <img src="images/cert1.jpg" alt="Certificate 1" onerror="this.src='https://via.placeholder.com/600x400/0a0a0f/00ff88?text=Clearance+01'">
+                    <div class="gallery-overlay"><span>01</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/cert2.jpg" alt="Certificate 2" onerror="this.src='https://via.placeholder.com/600x400/0a0a0f/00ff88?text=Clearance+02'">
+                    <div class="gallery-overlay"><span>02</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/cert3.jpg" alt="Certificate 3" onerror="this.src='https://via.placeholder.com/600x400/0a0a0f/00ff88?text=Clearance+03'">
+                    <div class="gallery-overlay"><span>03</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/cert4.jpg" alt="Certificate 4" onerror="this.src='https://via.placeholder.com/600x400/0a0a0f/00ff88?text=Clearance+04'">
+                    <div class="gallery-overlay"><span>04</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/cert5.jpg" alt="Certificate 5" onerror="this.src='https://via.placeholder.com/600x400/0a0a0f/00ff88?text=Clearance+05'">
+                    <div class="gallery-overlay"><span>05</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="terminal-container">
+                <div class="terminal-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="terminal-title">edwin@server:~/inquiry</span>
+                </div>
+                <form id="contactForm" class="stealth-form">
+                    <h2 style="margin-bottom: 2rem; font-size: 2rem;">Awaiting Input<span class="emerald-text">_</span></h2>
+                    
+                    <div class="input-group">
+                        <label>USER_ID // NAME</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>RETURN_ADDRESS // EMAIL</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label>PAYLOAD // MESSAGE</label>
+                        <textarea id="message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="emerald-btn w-100">Execute Transmission</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.textContent;
+            btn.textContent = 'Compiling Payload...';
+
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:3012/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if(response.ok) {
+                    alert('Transmission successful. Edwin Roy has been notified.');
+                    e.target.reset();
+                } else {
+                    alert('Transmission failed.');
+                }
+            } catch (error) {
+                alert('Server Offline. Ensure Port 3012 is active.');
+            } finally {
+                btn.textContent = originalText;
+            }
+        });
+    </script>
+</body>
+</html>
